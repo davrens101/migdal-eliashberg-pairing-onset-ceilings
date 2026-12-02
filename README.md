@@ -1,3 +1,7 @@
+Maintained by Davis Rens (author). Originally published as SuperMatics-Inc/migdal-eliashberg-pairing-onset-ceilings; archived copy with full history. Licence unchanged.
+
+Zenodo: <https://doi.org/10.5281/zenodo.24411775>
+
 # Certified ceilings for the Migdal-Eliashberg linear pairing onset
 
 ## Overview
