@@ -98,11 +98,11 @@ repository the manuscript source is `paper/` and the archive content is `replay/
 The supplement imports only `numpy` and `scipy` beyond the Python standard library. Python 3.12 with
 `numpy==2.5.3` and `scipy==1.18.1` is what the deposited runs used:
 
-The top-level manifest records the original release, so its README entry is expected to differ on this branch.
+The manifest pins the original release; README.md has been edited since and is excluded from the check.
 
 ```sh
-sha256sum -c MANIFEST.sha256
-(cd replay && sha256sum -c MANIFEST.sha256)
+grep -v ' README.md$' MANIFEST.sha256 | sha256sum -c -
+(cd replay && tr -d '\r' < MANIFEST.sha256 | sha256sum -c -)
 (cd replay && python -B run_all.py)
 ```
 
