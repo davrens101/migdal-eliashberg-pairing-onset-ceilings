@@ -2,7 +2,7 @@
 
 The paper proves a chain of upper bounds on linear pairing onset in a reciprocal multichannel Migdal-Eliashberg model, with separate bounds for centered and causal normal branches.
 
-**Preprint, sole author, not peer reviewed.** Lean covers only finite cores in the cited supplements.
+**Preprint, sole author, not peer reviewed.** Lean covers the finite core only; those formalizations are in the cited supplements.
 
 [Paper (Zenodo)](https://doi.org/10.5281/zenodo.24411775) | [Replay supplement (Zenodo)](https://doi.org/10.5281/zenodo.24411779)
 
@@ -32,14 +32,11 @@ The paper compares coupling-resolved bounds with literature transition-temperatu
 | Four literature-value material ratios | NUMERICAL |
 | Coupled finite-moment optimizer and full crossed-vertex statement | OPEN |
 
-Research record: [Certified ceilings for the Migdal-Eliashberg linear pairing onset: one inequality chain from the glue moment to observable ratios](https://supermatics.io/research/migdal-eliashberg-pairing-onset-ceilings).
-
 Davis Rens ([ORCID 0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)).
 Version 1.0.0.
 
 Paper DOI: <https://doi.org/10.5281/zenodo.24411775>
 Replay supplement DOI: <https://doi.org/10.5281/zenodo.24411779>
-Source: <https://github.com/SuperMatics-Inc/migdal-eliashberg-pairing-onset-ceilings>
 
 ## What this deposit is
 
@@ -98,10 +95,10 @@ repository the manuscript source is `paper/` and the archive content is `replay/
 The supplement imports only `numpy` and `scipy` beyond the Python standard library. Python 3.12 with
 `numpy==2.5.3` and `scipy==1.18.1` is what the deposited runs used:
 
-The manifest pins the original release; README.md has been edited since and is excluded from the check.
+The root manifest pins the [reviewed snapshot](https://github.com/davrens101/migdal-eliashberg-pairing-onset-ceilings/tree/023e8d5462bb21b935621d72e6607c59bebf0bd7). CI checks it in full. The current-tree command below excludes only the live README, citation and workflow.
 
 ```sh
-grep -v ' README.md$' MANIFEST.sha256 | sha256sum -c -
+grep -vE '  (README\.md|CITATION\.cff|\.github/workflows/ci\.yml)$' MANIFEST.sha256 | sha256sum -c --strict -
 (cd replay && tr -d '\r' < MANIFEST.sha256 | sha256sum -c -)
 (cd replay && python -B run_all.py)
 ```
@@ -140,3 +137,5 @@ distributed under CC-BY-4.0 through its Zenodo record.
 AI agents generated proofs, certificates, code, and manuscript drafts and edits under D. Rens' direction and
 review. Separate AI agents performed the independent reviews of the cited records. This preprint has not
 been peer reviewed.
+
+AI agents drafted code, proofs and manuscripts under my review; disclosed in each paper.
