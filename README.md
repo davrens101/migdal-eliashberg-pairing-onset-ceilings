@@ -1,12 +1,24 @@
-Maintained by Davis Rens (author). Originally published as SuperMatics-Inc/migdal-eliashberg-pairing-onset-ceilings; archived copy with full history. Licence unchanged.
-
-Zenodo: <https://doi.org/10.5281/zenodo.24411775>
-
 # Certified ceilings for the Migdal-Eliashberg linear pairing onset
+
+The paper proves a chain of upper bounds on linear pairing onset in a reciprocal multichannel Migdal-Eliashberg model, with separate bounds for centered and causal normal branches.
+
+**Preprint, sole author, not peer reviewed.** Lean covers only finite cores in the cited supplements.
+
+[Paper (Zenodo)](https://doi.org/10.5281/zenodo.24411775) | [Replay supplement (Zenodo)](https://doi.org/10.5281/zenodo.24411779)
+
+## Verify it
+
+With Python 3.12, `numpy==2.5.3` and `scipy==1.18.1`:
+
+```sh
+(cd replay && python -B run_all.py)
+```
+
+The replay checks finite statements, not the full analytic arguments. See [Replay](#replay) for details.
 
 ## Overview
 
-This paper bounds the linearized pairing onset in a reciprocal multichannel Migdal--Eliashberg model using the glue's second-moment matrix. A proved reduction leads to exact rational certificates for the centered and broader causal classes, with separate assumptions and constants. The paper compares coupling-resolved bounds with literature transition-temperature values and phonon moments digitized from published spectra; these comparisons are numerical, not predictions or measurements made here. The linearized onset is not identified with an exact transition temperature, and no material is claimed to be superconducting.
+The paper compares coupling-resolved bounds with literature transition-temperature values and phonon moments digitized from published spectra; these comparisons are numerical, not predictions or measurements made here. The linearized onset is not identified with an exact transition temperature, and no material is claimed to be superconducting.
 
 ![Schematic of the proof route and scope](paper/figures/overview-schematic.png)
 
@@ -22,7 +34,7 @@ This paper bounds the linearized pairing onset in a reciprocal multichannel Migd
 
 Research record: [Certified ceilings for the Migdal-Eliashberg linear pairing onset: one inequality chain from the glue moment to observable ratios](https://supermatics.io/research/migdal-eliashberg-pairing-onset-ceilings).
 
-Davis Rens, SuperMatics Inc. ([ORCID 0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)).
+Davis Rens ([ORCID 0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)).
 Version 1.0.0.
 
 Paper DOI: <https://doi.org/10.5281/zenodo.24411775>
@@ -75,7 +87,7 @@ those moments are figures in the cited papers and are not redistributed here.
 |---|---|
 | `paper/` | `main.tex`, `refs.bib` and the local revised `main.pdf`: overview, results table and two figures, with reserve details and supporting propositions in appendices |
 | `replay/` | the reviewed supplementary archive: both certifying programs, the negative controls, the nineteen brackets, the ambient screen input, the digitization records, the table reproduction script, the record index `RECORDS.md`, and `MANIFEST.sha256` pinning its thirteen files |
-| `MANIFEST.sha256` | SHA-256 of every tracked file of this repository except itself |
+| `MANIFEST.sha256` | SHA-256 of the original release files; the README has since changed |
 | `CITATION.cff` | citation metadata for the preprint and for this supplement |
 
 The reviewed supplementary archive addresses the manuscript as being "in the parent directory". In this
@@ -85,6 +97,8 @@ repository the manuscript source is `paper/` and the archive content is `replay/
 
 The supplement imports only `numpy` and `scipy` beyond the Python standard library. Python 3.12 with
 `numpy==2.5.3` and `scipy==1.18.1` is what the deposited runs used:
+
+The top-level manifest records the original release, so its README entry is expected to differ on this branch.
 
 ```sh
 sha256sum -c MANIFEST.sha256
